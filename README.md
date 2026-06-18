@@ -17,7 +17,6 @@
 
 ## 当前模块
 
-- `ai-gateway-dependencies`
 - `ai-gateway-common`
 - `ai-gateway-domain`
 - `ai-gateway-application`

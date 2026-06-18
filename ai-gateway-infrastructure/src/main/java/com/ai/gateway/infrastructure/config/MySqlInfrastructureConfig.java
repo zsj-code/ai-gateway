@@ -18,13 +18,28 @@ import com.ai.gateway.infrastructure.mysql.MySqlTenantRepository;
 import com.ai.gateway.infrastructure.mysql.MySqlUsageRecordRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+import javax.sql.DataSource;
 
 @Configuration
 @ConditionalOnProperty(prefix = "ai.gateway.persistence", name = "mode", havingValue = "mysql")
 public class MySqlInfrastructureConfig {
+    @Bean
+    @ConfigurationProperties(prefix = "spring.datasource")
+    public DataSource dataSource() {
+        return new DriverManagerDataSource();
+    }
+
+    @Bean
+    public NamedParameterJdbcTemplate namedParameterJdbcTemplate(DataSource dataSource) {
+        return new NamedParameterJdbcTemplate(dataSource);
+    }
+
     @Bean
     public MySqlJsonSupport mySqlJsonSupport(ObjectMapper objectMapper) {
         return new MySqlJsonSupport(objectMapper);

@@ -25,7 +25,7 @@ flowchart TB
     GW1[ai-gateway-1<br/>WebFlux]
     GW2[ai-gateway-2<br/>WebFlux]
     GW3[ai-gateway-3<br/>WebFlux]
-    ADMIN[ai-gateway-admin]
+    ADMIN[ai-gateway-admin (planned)]
     WORKER[ai-gateway-worker]
   end
 

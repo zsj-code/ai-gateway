@@ -11,7 +11,7 @@ flowchart TB
     infra[ai-gateway-infrastructure]
     common[ai-gateway-common]
     adapter[ai-gateway-adapter-langchain4j]
-    admin[ai-gateway-admin]
+    admin[ai-gateway-admin (planned)]
     worker[ai-gateway-worker]
   end
 
@@ -109,7 +109,7 @@ LangChain4J 适配层，负责把网关内部请求转换成 LangChain4J 调用�
 - 通用上下文对象
 - 通用异常
 
-## 8. `ai-gateway-admin`
+## 8. `ai-gateway-admin` (planned)
 
 管理后台模块，给运营、管理员、开发者使用。
 
