@@ -44,7 +44,7 @@
 
 ## 模型接入模式
 
-当前默认使用 `mock` 模式，保证项目开箱可运行。
+当前默认使用 `real` 模式，保证项目配置与生产链路一致。
 
 切换到真实 LangChain4J 接入时，只需要把配置改成：
 
@@ -62,9 +62,9 @@ ai:
 
 ## MySQL 持久化模式
 
-默认工程仍采用 `mock` 持久化，方便不开数据库也能启动。
+默认工程采用 `MySQL` 持久化，方便按环境 profile 切换配置。
 
-切换到真实 MySQL 时，使用 `application-mysql.yml` 或等价配置，并设置：
+切换到真实 MySQL 时，使用 `application-dev.yml`、`application-sit.yml`、`application-uat.yml` 或 `application-prod.yml`，并设置：
 
 ```yaml
 ai:

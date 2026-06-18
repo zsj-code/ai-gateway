@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: ai-gateway
+  profiles:
+    default: dev
   cloud:
     nacos:
       discovery:
@@ -13,14 +15,11 @@ spring:
 
 ai:
   gateway:
-    persistence:
-      mode: mock
     mq:
       mode: local
     dynamic:
       mode: local
     langchain4j:
-      mode: mock
       provider: openai
       chat-model-name: gpt-4o-mini
       embedding-model-name: text-embedding-3-small

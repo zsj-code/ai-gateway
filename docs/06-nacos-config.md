@@ -9,8 +9,8 @@
 
 ```json
 {
-  "routeDefaultModelCode": "mock-chat-model",
-  "routeFallbackModelCode": "mock-chat-model",
+  "routeDefaultModelCode": "default-chat-model",
+  "routeFallbackModelCode": "default-chat-model",
   "promptCode": "default-chat",
   "maxLatencyMs": 3000,
   "maxCost": 1.0,
@@ -20,7 +20,7 @@
     "ignore previous instructions",
     "system prompt"
   ],
-  "langchain4jMode": "mock"
+  "langchain4jMode": "real"
 }
 ```
 

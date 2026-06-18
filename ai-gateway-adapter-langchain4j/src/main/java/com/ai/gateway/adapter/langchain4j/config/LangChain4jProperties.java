@@ -4,14 +4,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "ai.gateway.langchain4j")
 public class LangChain4jProperties {
-    /**
-     * mock or real
-     */
-    private String mode = "mock";
-
-    /**
-     * openai-compatible provider or mock
-     */
     private String provider = "openai";
 
     private String apiKey;
@@ -21,14 +13,6 @@ public class LangChain4jProperties {
     private Double temperature = 0.2d;
     private Integer maxTokens = 2048;
     private Integer requestTimeoutSeconds = 60;
-
-    public String getMode() {
-        return mode;
-    }
-
-    public void setMode(String mode) {
-        this.mode = mode;
-    }
 
     public String getProvider() {
         return provider;

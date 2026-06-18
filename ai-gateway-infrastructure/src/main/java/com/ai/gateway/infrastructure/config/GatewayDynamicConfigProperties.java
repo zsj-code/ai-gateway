@@ -13,14 +13,14 @@ public class GatewayDynamicConfigProperties {
     private String group = "DEFAULT_GROUP";
     private String namespace;
     private String serverAddr = "127.0.0.1:8848";
-    private String routeDefaultModelCode = "mock-chat-model";
-    private String routeFallbackModelCode = "mock-chat-model";
+    private String routeDefaultModelCode = "default-chat-model";
+    private String routeFallbackModelCode = "default-chat-model";
     private String promptCode = "default-chat";
     private Integer maxLatencyMs = 3000;
     private BigDecimal maxCost = new BigDecimal("1.00");
     private Integer quotaQps = 100;
     private List<String> blockedPatterns = new ArrayList<>(List.of("prompt injection", "ignore previous instructions", "system prompt"));
-    private String langchain4jMode = "mock";
+    private String langchain4jMode = "real";
 
     public String getMode() {
         return mode;

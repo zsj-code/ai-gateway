@@ -82,7 +82,7 @@ public class DefaultAiGatewayApplicationService implements AiGatewayApplicationS
             String modelCode = command.modelCode() != null && !command.modelCode().isBlank()
                     ? command.modelCode()
                     : snapshot.routeDefaultModelCode();
-            RoutedModel routedModel = new RoutedModel("mock-provider", modelCode, modelCode, true, false);
+            RoutedModel routedModel = new RoutedModel("default-provider", modelCode, modelCode, true, false);
             return routedModel;
         }).subscribeOn(Schedulers.boundedElastic()).flatMap(routedModel -> modelClient.embed(command, routedModel));
     }

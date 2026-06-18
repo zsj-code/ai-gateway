@@ -56,7 +56,7 @@ public class DefaultAuditPublisher implements AuditPublisher {
                 command.appId(),
                 command.userId(),
                 command.scene(),
-                "mock-provider",
+                "default-provider",
                 result == null ? command.modelCode() : result.modelCode(),
                 stringify(command),
                 result == null ? "" : result.content(),

@@ -29,7 +29,7 @@ public class DefaultModelRouteDomainService implements ModelRouteDomainService {
         ModelDefinition model = modelDefinitionRepository.findByCode(preferredModelCode)
                 .orElseGet(() -> modelDefinitionRepository.findAvailableByScene(context.scene()).stream().findFirst()
                         .orElseThrow(() -> new IllegalStateException("no available model")));
-        return new RoutedModel("mock-provider", model.modelCode(), model.modelName(), model.supportsStreaming(), model.supportsTools());
+        return new RoutedModel("default-provider", model.modelCode(), model.modelName(), model.supportsStreaming(), model.supportsTools());
     }
 
     @Override
@@ -39,6 +39,6 @@ public class DefaultModelRouteDomainService implements ModelRouteDomainService {
         ModelDefinition model = modelDefinitionRepository.findByCode(fallbackModelCode)
                 .orElseGet(() -> modelDefinitionRepository.findAvailableByScene(context.scene()).stream().findFirst()
                         .orElseThrow(() -> new IllegalStateException("no available fallback model")));
-        return new RoutedModel("mock-provider", model.modelCode(), model.modelName(), model.supportsStreaming(), model.supportsTools());
+        return new RoutedModel("default-provider", model.modelCode(), model.modelName(), model.supportsStreaming(), model.supportsTools());
     }
 }

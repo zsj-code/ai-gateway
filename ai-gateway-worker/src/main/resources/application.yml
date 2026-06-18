@@ -1,6 +1,8 @@
 spring:
   application:
     name: ai-gateway-worker
+  profiles:
+    default: dev
   cloud:
     nacos:
       discovery:
@@ -10,8 +12,6 @@ spring:
 
 ai:
   gateway:
-    persistence:
-      mode: mysql
     mq:
       mode: rocketmq
       audit-topic: ai_gateway_audit_topic
