@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cloud:
+    nacos:
+      discovery:
+        enabled: true
+        server-addr: ${NACOS_SERVER_ADDR}
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        enabled: true
+        server-addr: ${NACOS_SERVER_ADDR}
+        namespace: ${NACOS_NAMESPACE:public}
+
+ai:
+  gateway:
+    dynamic:
+      mode: nacos
+      data-id: ai-gateway.json
+      group: DEFAULT_GROUP
+      server-addr: ${NACOS_SERVER_ADDR}
+      namespace: ${NACOS_NAMESPACE:public}
+    mq:
+      mode: rocketmq
+      audit-topic: ai_gateway_audit_topic
+      usage-topic: ai_gateway_usage_topic
+      consumer-group: ai_gateway_worker_group
+    langchain4j:
+      api-key: ${OPENAI_API_KEY}
+      base-url: ${OPENAI_BASE_URL}
