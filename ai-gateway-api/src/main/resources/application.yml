@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-gateway
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+
+ai:
+  gateway:
+    persistence:
+      mode: mock
+    mq:
+      mode: local
+    dynamic:
+      mode: local
+    langchain4j:
+      mode: mock
+      provider: openai
+      chat-model-name: gpt-4o-mini
+      embedding-model-name: text-embedding-3-small
+      temperature: 0.2
+      max-tokens: 2048
+      request-timeout-seconds: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

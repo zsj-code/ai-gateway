@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: ai-gateway-worker
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+
+ai:
+  gateway:
+    persistence:
+      mode: mysql
+    mq:
+      mode: rocketmq
+      audit-topic: ai_gateway_audit_topic
+      usage-topic: ai_gateway_usage_topic
+      consumer-group: ai_gateway_worker_group
+    dynamic:
+      mode: local
+
+rocketmq:
+  name-server: 127.0.0.1:9876

@@ -1,0 +1,11 @@
+ai:
+  gateway:
+    mq:
+      mode: rocketmq
+      audit-topic: ai_gateway_audit_topic
+      usage-topic: ai_gateway_usage_topic
+      consumer-group: ai_gateway_worker_group
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+
