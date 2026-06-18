@@ -4,6 +4,7 @@ import com.ai.gateway.domain.model.ModelDefinition;
 import com.ai.gateway.domain.port.ModelDefinitionRepository;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.sql.ResultSet;
@@ -11,6 +12,7 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class MySqlModelDefinitionRepository extends AbstractMySqlRepository implements ModelDefinitionRepository {
     public MySqlModelDefinitionRepository(NamedParameterJdbcTemplate jdbcTemplate) {
         super(jdbcTemplate);

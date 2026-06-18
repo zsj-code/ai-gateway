@@ -4,6 +4,7 @@ import com.ai.gateway.domain.model.UsageRecord;
 import com.ai.gateway.domain.port.UsageRecordRepository;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.sql.ResultSet;
@@ -11,6 +12,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Optional;
 
+@Repository
 public class MySqlUsageRecordRepository extends AbstractMySqlRepository implements UsageRecordRepository {
     public MySqlUsageRecordRepository(NamedParameterJdbcTemplate jdbcTemplate) {
         super(jdbcTemplate);

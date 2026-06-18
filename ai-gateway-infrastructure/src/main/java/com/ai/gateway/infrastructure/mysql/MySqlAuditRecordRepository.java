@@ -4,12 +4,14 @@ import com.ai.gateway.domain.model.AuditRecord;
 import com.ai.gateway.domain.port.AuditRecordRepository;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+@Repository
 public class MySqlAuditRecordRepository extends AbstractMySqlRepository implements AuditRecordRepository {
     public MySqlAuditRecordRepository(NamedParameterJdbcTemplate jdbcTemplate) {
         super(jdbcTemplate);

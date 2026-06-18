@@ -2,7 +2,7 @@ package com.ai.gateway.infrastructure.mysql;
 
 import com.ai.gateway.domain.model.Tenant;
 import com.ai.gateway.domain.port.TenantRepository;
-import com.ai.gateway.infrastructure.config.MySqlJsonSupport;
+import org.springframework.stereotype.Repository;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 
@@ -13,8 +13,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class MySqlTenantRepository extends AbstractMySqlRepository implements TenantRepository {
-    public MySqlTenantRepository(NamedParameterJdbcTemplate jdbcTemplate, MySqlJsonSupport jsonSupport) {
+    public MySqlTenantRepository(NamedParameterJdbcTemplate jdbcTemplate) {
         super(jdbcTemplate);
     }
 

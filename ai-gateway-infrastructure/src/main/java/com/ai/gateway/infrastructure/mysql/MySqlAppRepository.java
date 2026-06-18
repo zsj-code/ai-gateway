@@ -2,23 +2,24 @@ package com.ai.gateway.infrastructure.mysql;
 
 import com.ai.gateway.domain.model.App;
 import com.ai.gateway.domain.port.AppRepository;
-import com.ai.gateway.infrastructure.config.MySqlJsonSupport;
+import com.ai.gateway.infrastructure.config.ObjectMapperProvider;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+@Repository
 public class MySqlAppRepository extends AbstractMySqlRepository implements AppRepository {
-    private final MySqlJsonSupport jsonSupport;
+    private final ObjectMapperProvider provider;
 
-    public MySqlAppRepository(NamedParameterJdbcTemplate jdbcTemplate, MySqlJsonSupport jsonSupport) {
+    public MySqlAppRepository(NamedParameterJdbcTemplate jdbcTemplate, ObjectMapperProvider provider) {
         super(jdbcTemplate);
-        this.jsonSupport = jsonSupport;
+        this.provider = provider;
     }
 
     @Override
@@ -67,7 +68,7 @@ public class MySqlAppRepository extends AbstractMySqlRepository implements AppRe
                 .addValue("status", app.status())
                 .addValue("rateLimitQps", app.rateLimitQps())
                 .addValue("dailyQuota", app.dailyQuota())
-                .addValue("allowedModels", jsonSupport.toJson(app.allowedModels()))
+                .addValue("allowedModels", provider.toJson(app.allowedModels()))
                 .addValue("createdAt", app.createdAt())
                 .addValue("updatedAt", app.updatedAt()));
         return app;
@@ -75,7 +76,7 @@ public class MySqlAppRepository extends AbstractMySqlRepository implements AppRe
 
     private App map(ResultSet rs, int rowNum) throws SQLException {
         String allowedModelsJson = rs.getString("allowed_models");
-        Set<String> allowedModels = jsonSupport.toStringSet(allowedModelsJson);
+        Set<String> allowedModels = provider.toStringSet(allowedModelsJson);
         return new App(
                 rs.getLong("id"),
                 rs.getLong("tenant_id"),
