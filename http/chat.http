@@ -1,0 +1,65 @@
+@baseUrl = http://localhost:8080
+@tenantCode = demo-tenant
+@appCode = demo-console
+@userId = u1001
+@chatModelCode = qwen3.6-plus
+#@embeddingModelCode = text-embedding-3-large
+
+### 非流式对话
+POST {{baseUrl}}/v1/chat/completions
+Content-Type: application/json
+X-Tenant-Code: {{tenantCode}}
+X-App-Code: {{appCode}}
+X-User-Id: {{userId}}
+
+{
+  "scene": "chat",
+  "modelCode": "{{chatModelCode}}",
+  "systemPrompt": "你是一个专业的业务助手，请用中文回答。",
+  "userPrompt": "帮我写一段 AI 网关的产品介绍，突出多模型路由和统一审计能力。",
+  "messages": [
+
+  ],
+  "stream": false
+}
+
+### 流式对话
+POST {{baseUrl}}/v1/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+X-Tenant-Code: {{tenantCode}}
+X-App-Code: {{appCode}}
+X-User-Id: {{userId}}
+
+{
+  "scene": "chat",
+  "modelCode": "{{chatModelCode}}",
+  "systemPrompt": "你是一个专业的业务助手，请用中文回答。",
+  "userPrompt": "请基于上下文继续输出完整答案。",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "当然可以，请告诉我你希望突出哪些卖点。"
+    },
+    {
+      "role": "user",
+      "content": "帮我写一段 AI 网关的产品介绍，突出多模型路由和统一审计能力。"
+    }
+  ],
+  "stream": true
+}
+
+### 向量化
+POST {{baseUrl}}/v1/embeddings
+Content-Type: application/json
+X-Tenant-Code: {{tenantCode}}
+X-App-Code: {{appCode}}
+X-User-Id: {{userId}}
+
+{
+  "modelCode": "{{embeddingModelCode}}",
+  "texts": [
+    "第一段文本",
+    "第二段文本"
+  ]
+}
