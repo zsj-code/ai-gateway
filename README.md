@@ -25,6 +25,17 @@
 - `ai-gateway-worker`
 - `ai-gateway-api`
 
+## 文档索引
+
+- [01-architecture.md](docs/01-architecture.md)
+- [02-modules.md](docs/02-modules.md)
+- [03-database.md](docs/03-database.md)
+- [04-interfaces.md](docs/04-interfaces.md)
+- [05-deployment.md](docs/05-deployment.md)
+- [06-nacos-config.md](docs/06-nacos-config.md)
+- [07-frontend-interaction.md](docs/07-frontend-interaction.md)
+- [08-multi-system-access.md](docs/08-multi-system-access.md)
+
 ## 启动方式
 
 当前工程还处于首版骨架阶段，模型调用与仓储实现使用的是内存实现和 Mock 适配器。
@@ -38,7 +49,6 @@
 - `POST /v1/embeddings`
 - `GET /v1/models`
 - `GET /v1/models/{modelCode}`
-- `GET /v1/prompts`
 - `GET /v1/usage/statistics`
 - `GET /v1/dynamic-config`
 
@@ -75,6 +85,8 @@ ai:
 
 同时补上 `spring.datasource.*` 连接信息即可。
 
+初始化数据脚本位于 `sql/mysql-seed.sql`，建议在执行完 `sql/mysql-schema.sql` 后再导入。
+
 ## RocketMQ 异步模式
 
 默认工程仍使用 `local` 模式，方便本地不依赖 MQ 也能启动。
@@ -99,7 +111,6 @@ API 服务负责发消息，`ai-gateway-worker` 负责消费并落库。
 
 - 默认路由模型
 - 回退模型
-- Prompt code
 - 最大延迟
 - 最大成本
 - 限流阈值

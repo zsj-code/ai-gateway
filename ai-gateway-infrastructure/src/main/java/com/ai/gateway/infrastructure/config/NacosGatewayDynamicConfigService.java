@@ -87,7 +87,6 @@ class NacosGatewayDynamicConfigService implements GatewayDynamicConfigService {
             return new GatewayDynamicSnapshot(
                     text(root, "routeDefaultModelCode", properties.getRouteDefaultModelCode()),
                     text(root, "routeFallbackModelCode", properties.getRouteFallbackModelCode()),
-                    text(root, "promptCode", properties.getPromptCode()),
                     integer(root, "maxLatencyMs", properties.getMaxLatencyMs()),
                     decimal(root, "maxCost", properties.getMaxCost()),
                     integer(root, "quotaQps", properties.getQuotaQps()),
@@ -103,7 +102,6 @@ class NacosGatewayDynamicConfigService implements GatewayDynamicConfigService {
         return new GatewayDynamicSnapshot(
                 properties.getRouteDefaultModelCode(),
                 properties.getRouteFallbackModelCode(),
-                properties.getPromptCode(),
                 properties.getMaxLatencyMs(),
                 properties.getMaxCost(),
                 properties.getQuotaQps(),

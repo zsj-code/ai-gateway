@@ -10,6 +10,8 @@ public record ChatCommand(
         String userId,
         String scene,
         String modelCode,
+        String systemPrompt,
+        String userPrompt,
         List<ChatMessage> messages,
         Map<String, Object> variables,
         boolean stream,

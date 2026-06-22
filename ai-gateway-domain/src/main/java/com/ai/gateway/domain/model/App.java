@@ -18,4 +18,3 @@ public record App(
         LocalDateTime updatedAt
 ) {
 }
-

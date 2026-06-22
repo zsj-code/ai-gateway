@@ -38,6 +38,11 @@ public class MySqlAppRepository extends AbstractMySqlRepository implements AppRe
     }
 
     @Override
+    public List<App> findAll() {
+        return queryList("select * from app order by id desc", new MapSqlParameterSource(), this::map);
+    }
+
+    @Override
     public List<App> findByTenantId(Long tenantId) {
         return queryList("select * from app where tenant_id = :tenantId order by id desc", new MapSqlParameterSource("tenantId", tenantId), this::map);
     }
@@ -45,8 +50,10 @@ public class MySqlAppRepository extends AbstractMySqlRepository implements AppRe
     @Override
     public App save(App app) {
         String sql = """
-                insert into app(id, tenant_id, app_code, app_name, api_key_hash, api_secret_hash, status, rate_limit_qps, daily_quota, allowed_models, created_at, updated_at)
-                values (:id, :tenantId, :appCode, :appName, :apiKeyHash, :apiSecretHash, :status, :rateLimitQps, :dailyQuota, :allowedModels, :createdAt, :updatedAt)
+                insert into app(id, tenant_id, app_code, app_name, api_key_hash, api_secret_hash,
+                                status, rate_limit_qps, daily_quota, allowed_models, created_at, updated_at)
+                values (:id, :tenantId, :appCode, :appName, :apiKeyHash, :apiSecretHash,
+                        :status, :rateLimitQps, :dailyQuota, :allowedModels, :createdAt, :updatedAt)
                 on duplicate key update
                   tenant_id = values(tenant_id),
                   app_name = values(app_name),
@@ -93,4 +100,3 @@ public class MySqlAppRepository extends AbstractMySqlRepository implements AppRe
         );
     }
 }
-

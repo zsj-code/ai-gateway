@@ -15,7 +15,6 @@ public class GatewayDynamicConfigProperties {
     private String serverAddr = "127.0.0.1:8848";
     private String routeDefaultModelCode = "default-chat-model";
     private String routeFallbackModelCode = "default-chat-model";
-    private String promptCode = "default-chat";
     private Integer maxLatencyMs = 3000;
     private BigDecimal maxCost = new BigDecimal("1.00");
     private Integer quotaQps = 100;
@@ -76,14 +75,6 @@ public class GatewayDynamicConfigProperties {
 
     public void setRouteFallbackModelCode(String routeFallbackModelCode) {
         this.routeFallbackModelCode = routeFallbackModelCode;
-    }
-
-    public String getPromptCode() {
-        return promptCode;
-    }
-
-    public void setPromptCode(String promptCode) {
-        this.promptCode = promptCode;
     }
 
     public Integer getMaxLatencyMs() {

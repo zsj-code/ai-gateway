@@ -12,6 +12,8 @@ public interface AppRepository {
 
     Optional<App> findByApiKeyHash(String apiKeyHash);
 
+    List<App> findAll();
+
     List<App> findByTenantId(Long tenantId);
 
     App save(App app);

@@ -7,7 +7,7 @@ AI 大模型网关面向生产级场景，核心目标是：
 - 统一接入不同模型供应商
 - 统一认证、鉴权、限流、配额
 - 统一路由、重试、降级、熔断
-- 统一 Prompt、工具调用、RAG、流式输出
+- 统一工具调用、RAG、流式输出
 - 统一日志、审计、指标、追踪
 - 统一运营能力，如成本统计、灰度、模型开关
 
@@ -37,7 +37,6 @@ flowchart LR
   APIGW --> RL[限流与配额]
   APIGW --> Policy[策略引擎]
   APIGW --> Safety[安全与内容治理]
-  APIGW --> Prompt[Prompt 管理]
   APIGW --> Router[模型路由]
   APIGW --> Orchestrator[请求编排]
   APIGW --> Obs[日志 / 指标 / Trace]
@@ -45,7 +44,6 @@ flowchart LR
   Auth --> MySQL[(MySQL)]
   RL --> Redis[(Redis)]
   Policy --> MySQL
-  Prompt --> MySQL
   Router --> Nacos[(Nacos)]
   Safety --> MySQL
 
@@ -80,7 +78,7 @@ flowchart LR
 → 限流/配额
 → 策略路由
 → 安全检查
-→ Prompt 组装
+→ Prompt 参数装配
 → LangChain4J 调用模型
 → 流式/非流式返回
 → RocketMQ 异步落审计、计费、告警

@@ -14,7 +14,16 @@ public class DefaultPromptRenderDomainService implements PromptRenderDomainServi
     @Override
     public RenderedPrompt render(PromptRenderContext context) {
         String content = replaceVariables(context.templateContent(), context.variables());
-        return new RenderedPrompt(context.promptCode(), content, context.messages() == null ? List.of() : context.messages());
+        String systemPrompt = replaceVariables(context.systemPrompt(), context.variables());
+        String userPrompt = replaceVariables(context.userPrompt(), context.variables());
+        List<ChatMessage> renderedMessages = context.messages() == null ? List.of() : context.messages().stream()
+                .map(message -> message == null ? null : new ChatMessage(
+                        replaceVariables(message.role(), context.variables()),
+                        replaceVariables(message.content(), context.variables())
+                ))
+                .filter(message -> message != null && message.content() != null && !message.content().isBlank())
+                .toList();
+        return new RenderedPrompt(context.promptCode(), content, systemPrompt, userPrompt, renderedMessages);
     }
 
     private String replaceVariables(String template, Map<String, Object> variables) {

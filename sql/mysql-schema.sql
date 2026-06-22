@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS model (
   supports_streaming TINYINT(1) NOT NULL DEFAULT 1,
   supports_tools TINYINT(1) NOT NULL DEFAULT 0,
   supports_embeddings TINYINT(1) NOT NULL DEFAULT 0,
+  currency_code VARCHAR(8) NOT NULL DEFAULT 'CNY',
   input_token_price DECIMAL(18,6) NOT NULL DEFAULT 0,
   output_token_price DECIMAL(18,6) NOT NULL DEFAULT 0,
   pricing_config JSON DEFAULT NULL,

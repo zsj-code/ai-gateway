@@ -79,6 +79,7 @@ CREATE TABLE model (
   supports_streaming TINYINT NOT NULL DEFAULT 1,
   supports_tools TINYINT NOT NULL DEFAULT 0,
   supports_embeddings TINYINT NOT NULL DEFAULT 0,
+  currency_code VARCHAR(8) NOT NULL DEFAULT 'CNY',
   pricing_config JSON,
   status TINYINT NOT NULL DEFAULT 1,
   remark VARCHAR(512),
@@ -87,6 +88,11 @@ CREATE TABLE model (
   INDEX idx_provider_id (provider_id)
 );
 ```
+
+`currency_code` currently uses a fixed code set:
+
+- `CNY`: RMB, default
+- `USD`: USD
 
 ### `route_policy`
 

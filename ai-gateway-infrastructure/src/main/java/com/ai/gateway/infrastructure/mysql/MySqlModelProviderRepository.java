@@ -24,6 +24,16 @@ public class MySqlModelProviderRepository extends AbstractMySqlRepository implem
     }
 
     @Override
+    public Optional<ModelProvider> findById(Long id) {
+        return queryOne("select * from model_provider where id = :id", new MapSqlParameterSource("id", id), this::map);
+    }
+
+    @Override
+    public List<ModelProvider> findAll() {
+        return queryList("select * from model_provider order by id desc", new MapSqlParameterSource(), this::map);
+    }
+
+    @Override
     public List<ModelProvider> findAllEnabled() {
         return queryList("select * from model_provider where status = 1 order by id desc", new MapSqlParameterSource(), this::map);
     }
@@ -31,13 +41,14 @@ public class MySqlModelProviderRepository extends AbstractMySqlRepository implem
     @Override
     public ModelProvider save(ModelProvider provider) {
         String sql = """
-                insert into model_provider(id, provider_code, provider_name, provider_type, base_url, auth_type, status, created_at, updated_at)
-                values (:id, :providerCode, :providerName, :providerType, :baseUrl, :authType, :status, :createdAt, :updatedAt)
+                insert into model_provider(id, provider_code, provider_name, provider_type, base_url, auth_type, auth_config, status, created_at, updated_at)
+                values (:id, :providerCode, :providerName, :providerType, :baseUrl, :authType, :authConfig, :status, :createdAt, :updatedAt)
                 on duplicate key update
                   provider_name = values(provider_name),
                   provider_type = values(provider_type),
                   base_url = values(base_url),
                   auth_type = values(auth_type),
+                  auth_config = values(auth_config),
                   status = values(status),
                   updated_at = values(updated_at)
                 """;
@@ -48,6 +59,7 @@ public class MySqlModelProviderRepository extends AbstractMySqlRepository implem
                 .addValue("providerType", provider.providerType())
                 .addValue("baseUrl", provider.baseUrl())
                 .addValue("authType", provider.authType())
+                .addValue("authConfig", provider.authConfig())
                 .addValue("status", provider.status())
                 .addValue("createdAt", provider.createdAt())
                 .addValue("updatedAt", provider.updatedAt()));
@@ -62,6 +74,7 @@ public class MySqlModelProviderRepository extends AbstractMySqlRepository implem
                 rs.getString("provider_type"),
                 rs.getString("base_url"),
                 rs.getString("auth_type"),
+                rs.getString("auth_config"),
                 rs.getInt("status"),
                 rs.getTimestamp("created_at").toLocalDateTime(),
                 rs.getTimestamp("updated_at").toLocalDateTime()

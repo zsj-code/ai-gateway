@@ -1,6 +1,7 @@
 package com.ai.gateway.infrastructure.mysql;
 
 import com.ai.gateway.domain.model.ModelDefinition;
+import com.ai.gateway.domain.model.CurrencyCode;
 import com.ai.gateway.domain.port.ModelDefinitionRepository;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -25,6 +26,16 @@ public class MySqlModelDefinitionRepository extends AbstractMySqlRepository impl
     }
 
     @Override
+    public Optional<ModelDefinition> findById(Long id) {
+        return queryOne("select * from model where id = :id", new MapSqlParameterSource("id", id), this::map);
+    }
+
+    @Override
+    public List<ModelDefinition> findAll() {
+        return queryList("select * from model order by id desc", new MapSqlParameterSource(), this::map);
+    }
+
+    @Override
     public List<ModelDefinition> findEnabledByProviderCode(String providerCode) {
         String sql = """
                 select m.*
@@ -45,8 +56,8 @@ public class MySqlModelDefinitionRepository extends AbstractMySqlRepository impl
     @Override
     public ModelDefinition save(ModelDefinition modelDefinition) {
         String sql = """
-                insert into model(id, provider_id, model_code, model_name, model_type, context_window, max_output_tokens, supports_streaming, supports_tools, supports_embeddings, input_token_price, output_token_price, status, created_at, updated_at)
-                values (:id, :providerId, :modelCode, :modelName, :modelType, :contextWindow, :maxOutputTokens, :supportsStreaming, :supportsTools, :supportsEmbeddings, :inputTokenPrice, :outputTokenPrice, :status, :createdAt, :updatedAt)
+                insert into model(id, provider_id, model_code, model_name, model_type, context_window, max_output_tokens, supports_streaming, supports_tools, supports_embeddings, currency_code, input_token_price, output_token_price, status, created_at, updated_at)
+                values (:id, :providerId, :modelCode, :modelName, :modelType, :contextWindow, :maxOutputTokens, :supportsStreaming, :supportsTools, :supportsEmbeddings, :currencyCode, :inputTokenPrice, :outputTokenPrice, :status, :createdAt, :updatedAt)
                 on duplicate key update
                   provider_id = values(provider_id),
                   model_name = values(model_name),
@@ -56,6 +67,7 @@ public class MySqlModelDefinitionRepository extends AbstractMySqlRepository impl
                   supports_streaming = values(supports_streaming),
                   supports_tools = values(supports_tools),
                   supports_embeddings = values(supports_embeddings),
+                  currency_code = values(currency_code),
                   input_token_price = values(input_token_price),
                   output_token_price = values(output_token_price),
                   status = values(status),
@@ -72,6 +84,7 @@ public class MySqlModelDefinitionRepository extends AbstractMySqlRepository impl
                 .addValue("supportsStreaming", modelDefinition.supportsStreaming())
                 .addValue("supportsTools", modelDefinition.supportsTools())
                 .addValue("supportsEmbeddings", modelDefinition.supportsEmbeddings())
+                .addValue("currencyCode", modelDefinition.currencyCode())
                 .addValue("inputTokenPrice", modelDefinition.inputTokenPrice())
                 .addValue("outputTokenPrice", modelDefinition.outputTokenPrice())
                 .addValue("status", modelDefinition.status())
@@ -92,6 +105,8 @@ public class MySqlModelDefinitionRepository extends AbstractMySqlRepository impl
                 rs.getBoolean("supports_streaming"),
                 rs.getBoolean("supports_tools"),
                 rs.getBoolean("supports_embeddings"),
+                CurrencyCode.fromCode(rs.getString("currency_code")).code(),
+                CurrencyCode.fromCode(rs.getString("currency_code")).currencyName(),
                 rs.getBigDecimal("input_token_price") == null ? BigDecimal.ZERO : rs.getBigDecimal("input_token_price"),
                 rs.getBigDecimal("output_token_price") == null ? BigDecimal.ZERO : rs.getBigDecimal("output_token_price"),
                 rs.getInt("status"),

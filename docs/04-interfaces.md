@@ -32,13 +32,23 @@ GET /v1/models
 GET /v1/models/{modelCode}
 ```
 
-### `PromptController`
+### `ModelAdminController`
 
 ```text
-GET /v1/prompts
-POST /v1/prompts
-POST /v1/prompts/{promptCode}/publish
+GET /admin/models
+GET /admin/models/{id}
+POST /admin/models
+PUT /admin/models/{id}
+DELETE /admin/models/{id}
 ```
+
+`ModelRequest` adds pricing currency support:
+
+- `currencyCode`: pricing currency code, default `CNY`
+- `inputTokenPrice`: input token unit price
+- `outputTokenPrice`: output token unit price
+
+> Prompt 管理能力已移除。运行时提示词由请求参数直接传入，不再提供 Prompt 中心接口。
 
 ### `UsageController`
 
@@ -151,15 +161,6 @@ public interface RoutePolicyRepository {
 }
 ```
 
-### `PromptTemplateRepository`
-
-```java
-public interface PromptTemplateRepository {
-    Optional<PromptTemplate> findLatestByTenantAndCode(Long tenantId, String promptCode);
-    List<PromptTemplate> findVersions(Long tenantId, String promptCode);
-}
-```
-
 ### `UsageRecordRepository`
 
 ```java
@@ -186,14 +187,6 @@ public interface ModelRouteDomainService {
 public interface QuotaDomainService {
     QuotaDecision check(QuotaContext context);
     void consume(QuotaConsumeCommand command);
-}
-```
-
-### `PromptRenderDomainService`
-
-```java
-public interface PromptRenderDomainService {
-    RenderedPrompt render(PromptTemplate template, Map<String, Object> variables);
 }
 ```
 

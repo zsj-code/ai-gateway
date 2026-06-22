@@ -11,7 +11,6 @@
 {
   "routeDefaultModelCode": "default-chat-model",
   "routeFallbackModelCode": "default-chat-model",
-  "promptCode": "default-chat",
   "maxLatencyMs": 3000,
   "maxCost": 1.0,
   "quotaQps": 100,
@@ -30,7 +29,6 @@
 
 - 默认路由模型
 - 回退模型
-- Prompt code
 - 最大延迟
 - 最大成本
 - 限流阈值

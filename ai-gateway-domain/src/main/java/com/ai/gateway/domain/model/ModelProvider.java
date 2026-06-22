@@ -9,6 +9,7 @@ public record ModelProvider(
         String providerType,
         String baseUrl,
         String authType,
+        String authConfig,
         int status,
         LocalDateTime createdAt,
         LocalDateTime updatedAt

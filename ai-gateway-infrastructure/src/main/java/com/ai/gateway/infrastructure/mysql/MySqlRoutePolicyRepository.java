@@ -29,6 +29,16 @@ public class MySqlRoutePolicyRepository extends AbstractMySqlRepository implemen
     }
 
     @Override
+    public Optional<RoutePolicy> findById(Long id) {
+        return queryOne("select * from route_policy where id = :id", new MapSqlParameterSource("id", id), this::map);
+    }
+
+    @Override
+    public List<RoutePolicy> findAll() {
+        return queryList("select * from route_policy order by tenant_id desc, priority desc, id desc", new MapSqlParameterSource(), this::map);
+    }
+
+    @Override
     public List<RoutePolicy> findByTenantId(Long tenantId) {
         return queryList("select * from route_policy where tenant_id = :tenantId order by priority desc, id desc",
                 new MapSqlParameterSource("tenantId", tenantId), this::map);

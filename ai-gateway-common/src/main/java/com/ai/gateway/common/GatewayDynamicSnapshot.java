@@ -6,7 +6,6 @@ import java.util.List;
 public record GatewayDynamicSnapshot(
         String routeDefaultModelCode,
         String routeFallbackModelCode,
-        String promptCode,
         Integer maxLatencyMs,
         BigDecimal maxCost,
         Integer quotaQps,

@@ -98,6 +98,28 @@ public class DefaultAuditPublisher implements AuditPublisher {
     }
 
     private String stringify(ChatCommand command) {
-        return command.messages() == null ? "" : command.messages().toString();
+        StringBuilder builder = new StringBuilder();
+        appendSection(builder, "system", command.systemPrompt());
+        if (command.messages() != null) {
+            for (var message : command.messages()) {
+                if (message == null) {
+                    continue;
+                }
+                appendSection(builder, message.role(), message.content());
+            }
+        }
+        appendSection(builder, "user", command.userPrompt());
+        return builder.toString();
+    }
+
+    private void appendSection(StringBuilder builder, String role, String content) {
+        if (content == null || content.isBlank()) {
+            return;
+        }
+        if (builder.length() > 0) {
+            builder.append("\n\n");
+        }
+        builder.append("[").append(role == null || role.isBlank() ? "user" : role.trim()).append("] ")
+                .append(content.trim());
     }
 }

@@ -15,7 +15,6 @@ class LocalGatewayDynamicConfigService implements GatewayDynamicConfigService {
         return new GatewayDynamicSnapshot(
                 properties.getRouteDefaultModelCode(),
                 properties.getRouteFallbackModelCode(),
-                properties.getPromptCode(),
                 properties.getMaxLatencyMs(),
                 properties.getMaxCost(),
                 properties.getQuotaQps(),

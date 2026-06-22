@@ -14,6 +14,8 @@ public record ModelDefinition(
         boolean supportsStreaming,
         boolean supportsTools,
         boolean supportsEmbeddings,
+        String currencyCode,
+        String currencyName,
         BigDecimal inputTokenPrice,
         BigDecimal outputTokenPrice,
         int status,

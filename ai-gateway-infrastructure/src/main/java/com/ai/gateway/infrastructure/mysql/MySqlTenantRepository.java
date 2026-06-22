@@ -32,6 +32,11 @@ public class MySqlTenantRepository extends AbstractMySqlRepository implements Te
     }
 
     @Override
+    public List<Tenant> findAll() {
+        return queryList("select * from tenant order by id desc", new MapSqlParameterSource(), this::map);
+    }
+
+    @Override
     public List<Tenant> findAllEnabled() {
         String sql = "select * from tenant where status = 1 order by id desc";
         return queryList(sql, new MapSqlParameterSource(), this::map);
